@@ -1,0 +1,192 @@
+:root {
+  --bg: #f5f8fc;
+  --card: #fff;
+  --text: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --line-soft: #eef2f7;
+  --primary: #184dbb;
+  --primary-50: #eef3ff;
+  --shadow: 0 6px 18px rgba(17, 24, 39, 0.06);
+}
+
+.coachlog-page {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  padding: 16px 20px;
+  background: var(--bg);
+  min-height: calc(100vh - 64px);
+  box-sizing: border-box;
+}
+
+h2 {
+  font-size: 36px;
+  font-weight: 800;
+  margin: 4px 0 18px;
+  color: var(--text);
+  margin-left: 0;
+  margin-right: auto;
+  height: 50px;
+  line-height: 1;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* sidebar */
+.coachlog-sidebar {
+  display: grid;
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 12px;
+  height: fit-content;
+  order: 1;
+}
+
+.group-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 0;
+  background: transparent;
+  border-radius: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.group-btn:hover {
+  background: var(--primary-50);
+}
+
+.group-btn.active {
+  background: var(--primary-50);
+  position: relative;
+}
+
+.group-btn.active::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  border-radius: 999px;
+  background: var(--primary);
+}
+
+/* grid wrapper */
+.grid-wrap {
+  overflow: auto;
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 8px 8px 12px;
+  border: 1px solid var(--line);
+}
+
+/* table */
+.calendar-grid {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+}
+
+.row {
+  display: grid;
+  align-items: center;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  z-index: 5;
+  border-bottom: 1px solid var(--line);
+}
+
+.cell {
+  padding: 10px 8px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.cell.small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cell.center {
+  text-align: center;
+}
+
+.day-head {
+  color: var(--muted);
+}
+
+.day-head.muted {
+  opacity: 0.35;
+}
+
+.name-col {
+  position: sticky;
+  left: 0;
+  background: var(--card);
+  z-index: 4;
+  border-right: 1px solid var(--line);
+}
+
+.header .name-col {
+  z-index: 6;
+}
+
+.name-cell {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.name-cell img {
+  border-radius: 9999px;
+  object-fit: cover;
+}
+
+/* attendance button */
+.att-cell {
+  inline-size: 32px;
+  block-size: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 0;
+  background: #edf2f7;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.05s ease, background 0.15s ease, opacity 0.15s ease;
+}
+
+.att-cell:hover {
+  transform: translateY(-1px);
+}
+
+.att-cell.checked {
+  background: var(--primary);
+}
+
+.att-cell.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.loading-row {
+  padding: 12px;
+  color: var(--muted);
+}
